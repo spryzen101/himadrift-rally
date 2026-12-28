@@ -437,7 +437,7 @@ const sprayM=standard(0xffffff,.9,0,{map:frost,transparent:true,depthWrite:false
 const decals=labelTexture(512,180,(c,w,h)=>{
  c.fillStyle='#f8f8f3';c.beginPath();c.moveTo(120,0);c.lineTo(300,0);c.lineTo(165,180);c.lineTo(0,180);c.fill();
  c.fillStyle='#222a33';c.beginPath();c.moveTo(330,0);c.lineTo(375,0);c.lineTo(241,180);c.lineTo(196,180);c.fill();
- print(c,'FR',389,122,72)
+ print(c,'HD',389,122,72)
 });
 const livery=standard(0xffffff,.45,.08,{map:decals,transparent:true,alphaTest:.28,side:T.DoubleSide});
 function bakeParts(root){
@@ -488,11 +488,11 @@ function buildCar(color,no,player=false){
  block(body,paint,0,1.615,.165,.65,.105,.62,-.04);block(body,black,0,1.61,-.151,.57,.075,.055);
  const plate=labelTexture(360,194,(c,w,h)=>{
   c.fillStyle='#f5f4ed';c.fillRect(0,0,w,h);c.fillStyle='#17202c';c.fillRect(0,0,w,37);
-  print(c,'F R O S T L I N E',180,19,23);print(c,no,180,121,159,'#111c28')
+  print(c,'H I M A D R I F T',180,19,23);print(c,no,180,121,159,'#111c28')
  });
  const num=standard(0xffffff,.44,.08,{map:plate});
  const rear=labelTexture(512,80,(c,w,h)=>{
-  c.fillStyle='#161d28';c.fillRect(0,0,w,h);print(c,'F R O S T L I N E',w/2,h/2+3,44,'#f4f7fa')
+  c.fillStyle='#161d28';c.fillRect(0,0,w,h);print(c,'H I M A D R I F T',w/2,h/2+3,44,'#f4f7fa')
  });
  const brand=standard(0xffffff,.47,.26,{map:rear});
  const strip=basic(0xff3021);
