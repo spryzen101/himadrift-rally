@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#142437">
+<title>HimaDrift Rally</title>
+<meta name="description" content="Race through snow, ice and desert gravel in HimaDrift Rally. Choose three stages, chase your ghost and customize your keyboard or touch controls.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1h16v12H4Z" stroke-width="1.7" stroke-linejoin="round"/><path fill="currentColor" stroke="none" d="M4 4h4v4H4zm8 0h4v4h-4zM8 8h4v4H8zm8 0h4v4h-4zM4 12h4v4H4zm8 0h4v4h-4z"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+ <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 10h18M12 21V11M4 14l5 2 1 5m10-7-5 2-1 5"/></symbol>
+<symbol id="pcIcon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="mobileIcon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="panIcon" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M2 12l3-3m-3 3 3 3m17-3-3-3m3 3-3 3M12 2 9 5m3-3 3 3m-3 19-3-3m3 3 3-3"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.2m3 0h.2m3.4 0h.2m3.5 0h.2m3 0h.2M5 12h.2m3 0h.2m3.4 0h.2m3.5 0h.2m3 0h.2M8 15.3h8"/></symbol>
+</defs>
+</svg>
+<main id="game">
+<canvas id="screen" aria-label="Snow rally course. Use W, A, S, D or the arrow keys to race."></canvas><div id="veil"></div>
+<div id="hud">
+ <div id="brand" aria-label="HimaDrift Rally">
+ <svg viewBox="0 0 60 44" aria-hidden="true"><path fill="white" d="M0 39 25 4l6 10-5 7-1.5-4L9 39zM33 23l6-8 18 24H46L36 24l-3 5-4-1z"/><path fill="#ff691f" d="M12 39 39 0l21 32-21-20-18 27zM24 39l10-13 9 13-9-6-4 6z"/></svg>
+ <div class="wordmark">HIMADRIFT<small>RALLY<i class="slash"></i></small></div></div>
+ <div id="raceHud">
+ <div id="position"><b id="place">P4</b><span id="field">/ 4</span></div>
+ <div class="progress"><div class="track"><div id="progress"></div></div><svg width="19" height="19"><use href="#flag"/></svg></div>
+ <div id="timer">0:00<i>.00</i></div>
+ </div>
+ <div id="toolbar">
+ <button class="tool" id="editControls" aria-label="Customize controls"><svg><use href="#keyboard"/></svg><span>Controls</span></button><button class="tool" id="fx" aria-controls="drawer" aria-expanded="false" title="Graphics effects (E)" aria-label="Graphics effects"><svg><use href="#sliders"/></svg><span>Effects</span></button>
+ <button class="tool" id="sound" title="Sound (M)" aria-label="Enable sound" aria-pressed="false"><svg><use id="volIcon" href="#muted"/></svg></button>
+ <button class="tool" id="pause" title="Pause and controls (Esc)" aria-label="Pause and controls"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+ </div>
+ <div id="map"><canvas width="320" height="350" id="route"></canvas><div class="location"><div><div id="district">Pinefall Pass</div><div id="remaining">3.20 KM TO FINISH</div></div></div></div>
+ <div id="dash"><canvas width="474" height="408" id="dial"></canvas><div id="readout"><div id="gear">N</div><div id="speed">0</div><div class="units">KM/H</div></div>
+ <div id="boostBar" aria-label="Nitro"><svg height="17" viewBox="0 0 20 20"><path d="m12 1-9 11h6l-1 7 9-11h-6z" fill="currentColor" stroke="none"/></svg><div><i id="boostFill"></i></div><b id="boostValue">70</b></div></div>
+ <div id="lobby" aria-label="Race setup">
+ <div id="gridChoices">
+  <div class="tagrow"><div class="eyebrow" id="stageTag">STAGE 01</div><button id="overview" class="plain"><svg width="17" height="17"><use href="#fold"/></svg>Route map</button></div>
+  <h1 id="trackName">Pinefall Pass</h1>
+  <div class="facts" id="facts"></div>
+  <div id="tracks" role="group" aria-label="Choose your stage">
+   <button class="stagePick" id="track0"><canvas id="thumb0" width="310" height="115"></canvas><span>Pinefall</span></button>
+   <button class="stagePick" id="track1"><canvas id="thumb1" width="310" height="115"></canvas><span>Aurora</span></button>
+   <button class="stagePick" id="track2"><canvas id="thumb2" width="310" height="115"></canvas><span>Redrock</span></button>
+  </div>
+  <div class="seg events" role="group" aria-label="Choose event">
+   <button id="race">Race</button><button id="trial">Time trial</button><button id="rush">Checkpoint rush</button>
+  </div>
+  <div id="modeNote">Pass three rivals and finish first.</div>
+  <div class="controlLabel"><div class="miniLabel">Controls</div><button class="plain" id="custom">Customize <svg width="16" height="16"><use href="#sliders"/></svg></button></div>
+  <div class="seg" id="device" role="group" aria-label="Control type">
+   <button id="pc"><svg><use href="#pcIcon"/></svg>PC</button><button id="mobile"><svg><use href="#mobileIcon"/></svg>Mobile</button>
+  </div>
+  <div id="ready"><button id="start" class="action"><svg width="23" height="23"><use href="#flag"/></svg><span id="startText">Start race</span></button></div>
+  <div id="howTo"></div>
+ </div>
+ <div id="paintPicker" aria-label="Car color"><span class="miniLabel">Paint</span><div id="colors"></div></div>
+</div>
+<div id="running" hidden><button class="tool" id="pilot" aria-label="Auto drive" aria-pressed="false"><svg><use href="#wheel"/></svg><span>Auto drive</span></button><button class="tool" id="cam" aria-label="Change camera"><svg><use href="#camera"/></svg></button><button class="tool" id="raceMap" aria-label="Route map"><svg><use href="#fold"/></svg></button></div>
+<div id="touch" hidden>
+ <button class="pad padArrow" id="padLeft" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+ <button class="pad padArrow" id="padRight" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+ <button class="pad" id="padGas" aria-label="Accelerate">Gas</button>
+ <button class="pad" id="padBrake">Brake</button><button class="pad" id="padDrift">Drift</button><button class="pad" id="padBoost" aria-label="Use nitro">Nitro</button>
+ <div class="pad" id="stick" aria-label="Steering joystick"><div id="knob"></div></div>
+</div>
+<div id="skill"></div><div id="challenge"></div>
+<div id="notice" hidden role="status"></div><div id="count" hidden></div>
+</div>
+<aside id="drawer" class="panel" hidden aria-label="Live graphics">
+ <div class="drawerhead"><h2>Graphics effects</h2><button class="close" id="closeFx" aria-label="Close effects"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <div class="settings"><button class="small" id="raw">All off</button><button class="small" id="full">All on</button><button class="small" id="auto" title="Let the car follow the route (F)" aria-pressed="false">Auto drive</button></div>
+ <div id="toggles"></div>
+ <div class="sub" id="help">Turn on auto drive to compare effects while racing. Press B to compare with the basic view.</div>
+</aside>
+<div id="overlay" hidden><div class="panel" id="modal" role="dialog" aria-modal="true" aria-labelledby="headline">
+<div class="eyebrow" id="eyebrow">Pinefall Pass</div><h2 id="headline">Paused</h2>
+<div id="details"></div><button id="continue" class="action">Resume</button><button class="tool wide" id="adjust">Customize controls</button><div class="settings"><button class="small" id="restart">Restart race</button><button class="small" id="toGrid">Stage select</button></div>
+</div></div>
+<div id="config" class="curtain" hidden>
+ <section class="panel" id="settingsCard" role="dialog" aria-modal="true" aria-label="Customize controls">
+ <div class="drawerhead"><h2>Customize controls</h2><button class="close" id="cancelSettings" aria-label="Cancel changes"><svg><use href="#cross"/></svg></button></div>
+ <div class="seg" role="group" aria-label="Control type"><button id="choosePC"><svg><use href="#pcIcon"/></svg>PC</button><button id="chooseMobile"><svg><use href="#mobileIcon"/></svg>Mobile</button></div>
+ <div id="keysPanel">
+ <div class="sub" id="keyTip" role="status">Select an action, then press a key.</div><div id="keyGrid"></div>
+ </div>
+ <div id="touchPanel" hidden>
+ <div class="seg" id="method"><button id="joystick">Joystick</button><button id="arrows">Arrows</button></div>
+ <label class="slider">Button size<input id="sizeSlider" type="range" min="75" max="135" step="5"><output id="sizeValue"></output></label>
+ <label class="slider">Opacity<input id="alphaSlider" type="range" min="35" max="100" step="5"><output id="alphaValue"></output></label>
+ <label class="slider">Steering<input id="senseSlider" type="range" min="50" max="160" step="5"><output id="senseValue"></output></label>
+ <button class="line" id="flip" role="switch"><span>Left-handed layout</span><i class="switch"></i></button>
+ <button class="line" id="autoGas" role="switch"><span>Auto accelerate</span><i class="switch"></i></button>
+ <button id="arrange" class="tool wide"><svg><use href="#panIcon"/></svg>Arrange buttons</button>
+ <p class="sub">Move controls on the game screen. Portrait and landscape positions are saved separately.</p>
+ </div>
+ <div class="footActions"><button id="resetSettings" class="small">Reset defaults</button><button id="saveSettings" class="action">Save controls</button></div>
+ </section>
+</div>
+<div id="arranging" hidden><span id="layoutNote">Drag controls to move them</span><button class="small" id="defaultPos">Reset</button><button id="arranged" class="small">Done</button></div>
+<div id="chart" class="curtain" hidden>
+ <section class="panel" id="chartCard" role="dialog" aria-modal="true" aria-label="Stage map">
+ <div class="drawerhead"><h2 id="mapTitle"></h2><button class="close" id="closeChart" aria-label="Close map"><svg><use href="#cross"/></svg></button></div>
+ <p id="mapSub" class="sub"></p>
+ <canvas id="stagePlan" width="1400" height="560"></canvas>
+ <div id="legend"><span><i></i>You</span><span><i></i>Checkpoint</span><span><i></i>Nitro</span><span id="iceLegend"><i></i>Ice</span></div>
+ <div id="stageNames"></div>
+ <div class="settings"><span class="sub" id="bestLabel"></span><button class="small" id="chartReturn">Back</button></div>
+ </section>
+</div>
+<div id="loading"><strong>HIMADRIFT <i>RALLY</i></strong><div id="loadmsg">Preparing the starting grid…</div></div>
+</main>
+<script src="three.min.js"></script>
+<script src="tuning.js"></script>
+<script src="game.js"></script>
+</body></html>
